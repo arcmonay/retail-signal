@@ -1,0 +1,102 @@
+export type Deal = {
+  id: number;
+  offer_id: string;
+  name: string;
+  manufacturer: string | null;
+  model_number: string | null;
+  sku: string | null;
+  upc: string | null;
+  category: string | null;
+  retailer_id: string;
+  retailer_name: string;
+  store_name: string | null;
+  city: string | null;
+  region: string | null;
+  url: string | null;
+  image_url: string | null;
+  channel: string;
+  classification: string;
+  classification_label: string;
+  confidence: number;
+  priority: string;
+  discount_vs_list_pct: number | null;
+  discount_vs_history_pct: number | null;
+  baseline_cents: number | null;
+  baseline_method: string;
+  history_count: number;
+  price_cents: number;
+  list_price_cents: number | null;
+  currency: string;
+  price_label: string;
+  purchasable: number;
+  purchasable_basis: string;
+  inventory_label: string;
+  inventory_status: string;
+  inventory_qty: number | null;
+  estimated_market_cents: number | null;
+  estimated_resale_cents: number | null;
+  asking_median_cents: number | null;
+  resale_basis: string;
+  resale_is_completed_sale: number;
+  resale_sample_size: number;
+  resale_note: string;
+  market_note: string;
+  gross_profit_cents: number | null;
+  fee_cents: number | null;
+  profit_after_fees_cents: number | null;
+  margin_pct: number | null;
+  return_pct: number | null;
+  meets_thresholds: number;
+  reasons: string[];
+  observed_at: string;
+  in_area: boolean | null;
+  penny_candidate: number;
+};
+
+export type Retailer = {
+  id: string;
+  name: string;
+  country: string;
+  role: string;
+  collection: string;
+  limitation: string;
+  state: string;
+  detail: string;
+};
+
+export type HistorySeries = {
+  offer_id: string;
+  name: string;
+  sku: string | null;
+  upc: string | null;
+  retailer_name: string;
+  currency: string;
+  points: { observed_at: string; price_cents: number }[];
+};
+
+export type InventoryRow = {
+  id: string;
+  name: string;
+  sku: string | null;
+  upc: string | null;
+  retailer_name: string;
+  store_name: string | null;
+  city: string | null;
+  price_cents: number;
+  currency: string;
+  inventory_label: string;
+  inventory_qty: number | null;
+  purchasable: number;
+  purchasable_basis: string;
+  online_only: number | null;
+  pickup_available: number | null;
+  delivery_available: number | null;
+  observed_at: string;
+  in_area: boolean | null;
+  url: string | null;
+};
+
+export type Settings = {
+  values: Record<string, string | number>;
+  channels: { telegram: boolean; discord: boolean; email: boolean };
+};
